@@ -15,9 +15,8 @@ Every app has its own installer:
 | --- | --- | --- |
 | **Dusk** | Your gaming command deck. | [Dusk-Setup.exe](https://redcrows.app/dl/Dusk-Setup.exe) |
 | **Blackwall** | A fast web browser. | [Blackwall-Setup.exe](https://redcrows.app/dl/Blackwall-Setup.exe) |
-| **Afterimage** | Edit your clips and your images in one app. | [Afterimage-Setup.exe](https://redcrows.app/dl/Afterimage-Setup.exe) |
+| **Afterimage** | Edit your clips and your images in one app, with OBS instant replay that works with anti-cheat games. | [Afterimage-Setup.exe](https://redcrows.app/dl/Afterimage-Setup.exe) |
 | **Relic** | Keeps your Downloads folder sorted by itself, and backs up your game saves and settings so nothing is lost. | [Relic-Setup.exe](https://redcrows.app/dl/Relic-Setup.exe) |
-| **Nyx** | Instant replay that works with anti-cheat games and in fullscreen, powered by OBS. | [Nyx-Setup.exe](https://redcrows.app/dl/Nyx-Setup.exe) |
 
 All of them install for your Windows user only, so no admin is needed. Windows may show "Windows protected your PC" the first time, because the installers aren't code-signed: click **More info → Run anyway**.
 
@@ -34,15 +33,11 @@ All of them install for your Windows user only, so no admin is needed. Windows m
 </tr>
 <tr>
 <td width="120" align="center"><img src=".github/redcrow/afterimage.png?v=9" width="88" alt="Afterimage logo"></td>
-<td><h3>Afterimage</h3>Edit your clips and your images in one app. Video and Image tabs, instant replay on F10, a screen-record pill, one-click crops for TikTok and YouTube, Photoshop .psd files and a thumbnail maker.<br><br><a href="https://redcrows.app/dl/Afterimage-Setup.exe"><b>⬇ Download Afterimage</b></a> &nbsp;·&nbsp; version 2.0.0</td>
+<td><h3>Afterimage</h3>Edit your clips and your images in one app. Video, Image and Clips tabs: instant replay through OBS that works with anti-cheat games and in fullscreen (with a live preview and a screen pill to pick what gets recorded), one-click crops for TikTok and YouTube, Photoshop .psd files and a thumbnail maker.<br><br><a href="https://redcrows.app/dl/Afterimage-Setup.exe"><b>⬇ Download Afterimage</b></a> &nbsp;·&nbsp; version 2.5.0</td>
 </tr>
 <tr>
 <td width="120" align="center"><img src=".github/redcrow/relic.png?v=9" width="88" alt="Relic logo"></td>
 <td><h3>Relic</h3>Keeps your Downloads folder sorted by itself, and backs up your game saves and settings so nothing is lost.<br><br><a href="https://redcrows.app/dl/Relic-Setup.exe"><b>⬇ Download Relic</b></a> &nbsp;·&nbsp; version 2.0.0</td>
-</tr>
-<tr>
-<td width="120" align="center"><img src=".github/redcrow/nyx.png?v=9" width="88" alt="Nyx logo"></td>
-<td><h3>Nyx</h3>Instant replay that works with anti-cheat games and in fullscreen. Installs OBS for you, sets it up with the best settings for your PC, and saves the last minute whenever you press your clip key. Clips are named after the game, with a live preview of what's being recorded.<br><br><a href="https://redcrows.app/dl/Nyx-Setup.exe"><b>⬇ Download Nyx</b></a> &nbsp;·&nbsp; version 1.0.7</td>
 </tr>
 </table>
 
