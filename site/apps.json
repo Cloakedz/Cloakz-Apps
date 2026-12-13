@@ -33,15 +33,15 @@
    "id": "afterimage",
    "name": "Afterimage",
    "blurb": "Edit your clips and your images in one app. Video, Image and Clips tabs: instant replay through OBS that works with anti-cheat games and in fullscreen, one-click crops for TikTok and YouTube, Photoshop .psd files and a thumbnail maker.",
-   "version": "2.5.0",
+   "version": "2.5.1",
    "date": "2026-12-12",
    "file": "Afterimage-Setup.exe",
    "icon": "img/afterimage.png",
    "anim": "plain",
    "notes": [
+    "Keeps itself up to date: new versions download quietly and install when you quit Afterimage",
     "New Clips tab (was the Nyx app): installs OBS, picks the best settings for your PC and saves the last minute on your clip key",
-    "Record any screen or one window, with a live preview and a screen pill at the bottom left of your main monitor",
-    "Games that hide their window from OBS (like Siege) can still be picked: their screen is recorded"
+    "Record any screen or one window, with a live preview and a screen pill at the bottom left of your main monitor"
    ]
   },
   {

@@ -33,7 +33,7 @@ All of them install for your Windows user only, so no admin is needed. Windows m
 </tr>
 <tr>
 <td width="120" align="center"><img src=".github/redcrow/afterimage.png?v=9" width="88" alt="Afterimage logo"></td>
-<td><h3>Afterimage</h3>Edit your clips and your images in one app. Video, Image and Clips tabs: instant replay through OBS that works with anti-cheat games and in fullscreen (with a live preview and a screen pill to pick what gets recorded), one-click crops for TikTok and YouTube, Photoshop .psd files and a thumbnail maker.<br><br><a href="https://redcrows.app/dl/Afterimage-Setup.exe"><b>⬇ Download Afterimage</b></a> &nbsp;·&nbsp; version 2.5.0</td>
+<td><h3>Afterimage</h3>Edit your clips and your images in one app. Video, Image and Clips tabs: instant replay through OBS that works with anti-cheat games and in fullscreen (with a live preview and a screen pill to pick what gets recorded), one-click crops for TikTok and YouTube, Photoshop .psd files and a thumbnail maker.<br><br><a href="https://redcrows.app/dl/Afterimage-Setup.exe"><b>⬇ Download Afterimage</b></a> &nbsp;·&nbsp; version 2.5.1</td>
 </tr>
 <tr>
 <td width="120" align="center"><img src=".github/redcrow/relic.png?v=9" width="88" alt="Relic logo"></td>
