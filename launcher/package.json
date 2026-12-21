@@ -1,0 +1,31 @@
+{
+  "name": "redcrow-games",
+  "productName": "Redcrow Games",
+  "version": "1.0.0",
+  "description": "A launcher for Redcrow's own games that keeps them up to date.",
+  "main": "main.js",
+  "author": "Redcrow",
+  "license": "MIT",
+  "private": true,
+  "gamesRepo": "Cloakedz/Redcrow-Apps",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/engine.js",
+    "test:app": "node tests/app.js",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "dependencies": {
+    "yauzl": "3.4.0",
+    "yazl": "3.3.1"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "app.redcrows.games",
+    "files": ["main.js", "preload.js", "game-window.js", "engine.js", "ui/**/*"],
+    "win": { "target": "nsis", "icon": "icon.png" },
+    "nsis": { "oneClick": true, "perMachine": false, "artifactName": "Redcrow-Games-Setup.${ext}", "deleteAppDataOnUninstall": false }
+  }
+}

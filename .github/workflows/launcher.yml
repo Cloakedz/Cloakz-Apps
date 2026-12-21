@@ -1,0 +1,47 @@
+# Tests the games launcher (launcher/) on Windows and builds its installer. On main, a new version in launcher/package.json
+# is also published as launcher-v<version>, which is where the launcher looks for its own updates. It is marked as a
+# pre-release so it never becomes the repository's "latest" (the other apps' download links use that).
+name: Launcher
+on:
+  push:
+    paths: ["launcher/**", ".github/workflows/launcher.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: launcher
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --no-audit --no-fund
+      - run: npm test
+      - name: Test the app
+        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
+        run: |
+          node node_modules/electron/install.js
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npm run test:app
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with: { name: Redcrow-Games-Setup, path: launcher/dist/Redcrow-Games-Setup.exe, if-no-files-found: error }
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: Redcrow-Games-Setup }
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          V=$(jq -r .version launcher/package.json)
+          if gh release view "launcher-v$V" >/dev/null 2>&1; then echo "launcher-v$V is already out"; exit 0; fi
+          gh release create "launcher-v$V" Redcrow-Games-Setup.exe --title "Redcrow Games launcher $V" --notes "Installer for the Redcrow Games launcher." --prerelease --target "$GITHUB_SHA"

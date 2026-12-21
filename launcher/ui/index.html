@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' cover:">
+<title>Redcrow Games</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><span>Redcrow Games</span></header>
+<aside class="side">
+  <img class="crow" src="crow.png" alt="">
+  <nav id="list" aria-label="Your games"></nav>
+  <div class="foot">
+    <button id="add" class="ghost">Add a game</button>
+    <button id="self" class="ghost hot" hidden></button>
+    <div class="row"><button id="check" class="link">Check for updates</button><button id="opts" class="link">Settings</button></div>
+    <div id="status" class="status" role="status"></div>
+  </div>
+</aside>
+<main id="main"></main>
+<div id="drop" class="drop" hidden><div>Drop it to add or update a game</div></div>
+<dialog id="dlg"></dialog>
+<div id="toast" class="toast" role="alert" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
