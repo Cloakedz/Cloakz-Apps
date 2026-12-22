@@ -3,7 +3,7 @@
   const top = document.getElementById("top"), name = top.querySelector("h1");
   const light = (x, y) => {   // x and y from the header's top left corner
     top.style.setProperty("--x", x + "px"); top.style.setProperty("--y", y + "px");
-    name.style.setProperty("--hx", x + "px"); name.style.setProperty("--hy", y - name.offsetTop + "px");
+    name.style.setProperty("--hx", x - name.offsetLeft + "px"); name.style.setProperty("--hy", y - name.offsetTop + "px");
   };
   const rest = t => light(top.clientWidth * (.5 - .32 * Math.cos(t)), name.offsetTop + name.offsetHeight / 2);
   rest(0); addEventListener("resize", () => rest(0)); document.fonts?.ready.then(() => rest(0));
