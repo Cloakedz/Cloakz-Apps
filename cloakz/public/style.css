@@ -1,0 +1,49 @@
+/* the same black, red and lettering as redcrows.app (site/style.css) */
+@font-face { font-family: Nunito; font-weight: 300; font-display: swap; src: url("fonts/nunito-300.woff2") format("woff2"); }
+@font-face { font-family: Nunito; font-weight: 800; font-display: swap; src: url("fonts/nunito-800.woff2") format("woff2"); }
+@font-face { font-family: "Pirata One"; font-display: swap; src: url("fonts/pirata-one.woff2") format("woff2"); }
+:root { color-scheme: dark; --bg: #050506; --text: #eef0f4; --dim: #a5a9b6; --red: #e3192f; --red2: #ff4a5c; --glow: rgba(227,25,47,.55); --pad: max(20px, 8vw); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 300 17px/1.6 Nunito, "Segoe UI", system-ui, sans-serif; overflow-x: hidden; }
+::-webkit-scrollbar { width: 12px; }
+::-webkit-scrollbar-track { background: #000; }
+::-webkit-scrollbar-thumb { background: #000; border: 1px solid var(--red); border-radius: 8px; }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--red2); text-underline-offset: .2em; }
+:focus-visible { outline: 2px solid var(--red2); outline-offset: 4px; border-radius: 4px; }
+
+/* the name is cloaked, black on black with a red edge: a light follows the pointer and fills the part it is over (lamp.js) */
+header { --x: 24%; --y: 50%; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: min(92svh, 1000px); padding: 16px 20px 40px; overflow: hidden; text-align: center; }
+header::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle clamp(200px, 34vw, 520px) at var(--x) var(--y), rgba(227,25,47,.24), transparent); }
+/* the eye melts into the black on every side, and the name sits over its lower edge */
+.eye { position: relative; width: clamp(260px, min(84vw, 56svh), 600px); margin-bottom: clamp(-150px, -13svh, -64px); }
+.eye img { display: block; width: 100%; height: auto; opacity: .85; -webkit-mask-image: radial-gradient(closest-side, #000 20%, rgba(0,0,0,.72) 45%, rgba(0,0,0,.3) 68%, rgba(0,0,0,.08) 85%, transparent); mask-image: radial-gradient(closest-side, #000 20%, rgba(0,0,0,.72) 45%, rgba(0,0,0,.3) 68%, rgba(0,0,0,.08) 85%, transparent); }
+h1 { position: relative; padding: 0 .12em; font: 400 clamp(96px, min(27vw, 36svh), 420px)/1 "Pirata One", serif; letter-spacing: .02em; color: #0b0b0d; -webkit-text-stroke: 1.5px rgba(255,74,92,.55); }
+h1::after { content: attr(data-name); position: absolute; inset: 0; padding: inherit; color: var(--red); -webkit-text-stroke: 1.5px var(--red2); -webkit-mask-image: radial-gradient(circle clamp(130px, 21vw, 340px) at var(--hx, 24%) var(--hy, 50%), #000 20%, transparent); mask-image: radial-gradient(circle clamp(130px, 21vw, 340px) at var(--hx, 24%) var(--hy, 50%), #000 20%, transparent); }
+.social { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 26px; }
+.social a { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid rgba(255,74,92,.45); border-radius: 14px; background: #0b0b0d; color: #ff2f45; box-shadow: 0 0 16px rgba(227,25,47,.28); transition: color .2s, border-color .2s, box-shadow .2s; }
+.social a[hidden] { display: none; }
+.social a:hover { color: var(--red2); border-color: var(--red2); box-shadow: 0 0 30px rgba(255,60,80,.7); }
+.social svg { width: 24px; height: 24px; fill: currentColor; overflow: visible; filter: drop-shadow(0 0 3px rgba(255,60,80,.9)) drop-shadow(0 0 10px rgba(227,25,47,.9)); }
+
+section { position: relative; padding: 84px var(--pad); border-top: 1px solid rgba(255,255,255,.07); }
+h2 { margin-bottom: 36px; font-size: 20px; font-weight: 800; line-height: 1.2; }
+h3 { font: 400 clamp(38px, 4vw, 54px)/1.05 "Pirata One", serif; letter-spacing: .02em; }
+section p { color: var(--dim); max-width: 52ch; }
+.game { text-align: center; }
+.game h3 { font-size: clamp(64px, 10vw, 148px); line-height: 1; color: #0b0b0d; -webkit-text-stroke: 1px rgba(255,74,92,.8); text-shadow: 0 0 12px var(--glow), 0 0 34px rgba(227,25,47,.3); }
+.game p { margin: 14px auto 0; font-size: 19px; }
+section:first-child { background: radial-gradient(ellipse 60% 80% at 50% 60%, rgba(227,25,47,.13), transparent 70%); }
+.apps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 56px 64px; }
+.apps li { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 4px 24px; align-items: start; }
+.apps img { display: block; width: 88px; height: 88px; }
+.apps a { grid-column: 2; justify-self: start; margin-top: 12px; padding: 9px 20px; border-radius: 10px; background: var(--red); color: #fff; font-weight: 800; text-decoration: none; transition: box-shadow .2s; }
+.apps a:hover { box-shadow: 0 0 26px var(--glow); }
+.more { margin-top: 56px; }
+
+@media (max-width: 860px) {
+  section { padding: 60px 20px; }
+  .apps { grid-template-columns: 1fr; gap: 44px; }
+  .apps li { grid-template-columns: 64px minmax(0, 1fr); gap: 4px 18px; }
+  .apps img { width: 64px; height: 64px; }
+}

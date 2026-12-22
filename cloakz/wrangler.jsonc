@@ -1,0 +1,7 @@
+// cloakz.dev: a plain website on Cloudflare. Everything in public/ is the site.
+{
+  "name": "cloakz",
+  "compatibility_date": "2026-12-17",
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "cloakz.dev", "custom_domain": true }]
+}
