@@ -1,0 +1,34 @@
+@font-face { font-family: Bricolage; src: url("bricolage.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root { color-scheme: dark; --ground: #12343b; --deep: #0d282e; --hidden: #2b5a63; --text: #e9f0ea; --soft: #aac4c4; --lamp: #ffc857; --pad: clamp(20px, 6vw, 88px); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--text); font: 400 18px/1.55 Bricolage, "Segoe UI", system-ui, sans-serif; }
+h1, h2, h3, p { margin: 0; }
+a { color: var(--lamp); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--lamp); outline-offset: 4px; border-radius: 4px; }
+
+/* the name is cloaked: a lamp follows the pointer and lights the part it is over (lamp.js moves --x and --y) */
+header { --x: 24%; --y: 42%; position: relative; display: flex; flex-direction: column; justify-content: end; min-height: min(78svh, 780px); padding: 96px var(--pad) 56px; overflow: hidden; background: var(--deep); }
+header::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle clamp(180px, 30vw, 460px) at var(--x) var(--y), rgba(255,200,87,.2), transparent); }
+h1 { position: relative; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); font-size: clamp(84px, 25.5vw, 440px); font-weight: 800; line-height: .95; letter-spacing: -.035em; color: var(--hidden); }
+h1::after { content: attr(data-name); position: absolute; inset: 0; padding: inherit; color: var(--lamp); -webkit-mask-image: radial-gradient(circle clamp(140px, 24vw, 380px) at var(--hx, 24%) var(--hy, 50%), #000 35%, transparent); mask-image: radial-gradient(circle clamp(140px, 24vw, 380px) at var(--hx, 24%) var(--hy, 50%), #000 35%, transparent); }
+header p { position: relative; margin-top: 20px; font-size: clamp(20px, 2.4vw, 30px); line-height: 1.3; }
+
+section { display: grid; grid-template-columns: minmax(120px, 1fr) minmax(0, 3.2fr); gap: 20px 40px; padding: 72px var(--pad) 0; }
+h2 { font-size: 24px; font-weight: 700; line-height: 1.2; }
+h3 { font-size: 24px; font-weight: 700; line-height: 1.2; }
+section p { color: var(--soft); max-width: 56ch; }
+.game h3 { font-size: clamp(36px, 5.6vw, 72px); font-weight: 800; letter-spacing: -.02em; line-height: 1; margin-bottom: 10px; }
+.apps { list-style: none; margin: 0; padding: 0; display: grid; gap: 32px; }
+.apps li { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; gap: 22px; align-items: center; }
+.apps img { display: block; border-radius: 16px; }
+.more { grid-column: 2; margin-top: 12px; }
+footer { padding: 72px var(--pad) 56px; }
+
+@media (max-width: 720px) {
+  section { grid-template-columns: 1fr; padding-top: 56px; }
+  .more { grid-column: 1; }
+  .apps li { grid-template-columns: 56px minmax(0, 1fr); gap: 6px 16px; align-items: start; }
+  .apps img { width: 56px; height: 56px; }
+  .apps a { grid-column: 2; justify-self: start; padding: 6px 0; }
+}
