@@ -21,10 +21,10 @@ header::before { content: ""; position: absolute; inset: 0; background: radial-g
 h1 { position: relative; padding: 0 .12em; font: 400 clamp(96px, min(27vw, 36svh), 420px)/1 "Pirata One", serif; letter-spacing: .02em; color: #0b0b0d; -webkit-text-stroke: 1.5px rgba(255,74,92,.55); }
 h1::after { content: attr(data-name); position: absolute; inset: 0; padding: inherit; color: var(--red); -webkit-text-stroke: 1.5px var(--red2); -webkit-mask-image: radial-gradient(circle clamp(130px, 21vw, 340px) at var(--hx, 24%) var(--hy, 50%), #000 20%, transparent); mask-image: radial-gradient(circle clamp(130px, 21vw, 340px) at var(--hx, 24%) var(--hy, 50%), #000 20%, transparent); }
 .social { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 26px; }
-.social a { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid rgba(255,74,92,.45); border-radius: 14px; background: #0b0b0d; color: var(--red); transition: color .2s, border-color .2s, box-shadow .2s; }
+.social a { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid rgba(255,74,92,.45); border-radius: 14px; background: #0b0b0d; color: #ff2f45; box-shadow: 0 0 16px rgba(227,25,47,.28); transition: color .2s, border-color .2s, box-shadow .2s; }
 .social a[hidden] { display: none; }
-.social a:hover { color: var(--red2); border-color: var(--red2); box-shadow: 0 0 22px var(--glow); }
-.social svg { width: 24px; height: 24px; fill: currentColor; }
+.social a:hover { color: var(--red2); border-color: var(--red2); box-shadow: 0 0 30px rgba(255,60,80,.7); }
+.social svg { width: 24px; height: 24px; fill: currentColor; overflow: visible; filter: drop-shadow(0 0 3px rgba(255,60,80,.9)) drop-shadow(0 0 10px rgba(227,25,47,.9)); }
 
 section { position: relative; padding: 84px var(--pad); border-top: 1px solid rgba(255,255,255,.07); }
 h2 { margin-bottom: 36px; font-size: 20px; font-weight: 800; line-height: 1.2; }
