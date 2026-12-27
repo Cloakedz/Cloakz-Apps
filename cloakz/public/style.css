@@ -46,6 +46,9 @@ h2 { margin-bottom: 36px; font-size: 20px; font-weight: 800; line-height: 1.2; }
 h3 { font: 400 clamp(38px, 4vw, 54px)/1.05 "Pirata One", serif; letter-spacing: .02em; }
 section p { color: var(--dim); max-width: 52ch; }
 .game { text-align: center; }
+.game img { display: block; width: clamp(98px, 10vw, 144px); height: auto; margin: 0 auto 14px; image-rendering: pixelated; filter: drop-shadow(0 0 22px rgba(148,51,228,.36)); }
+.game a { display: inline-flex; gap: 12px; align-items: center; margin-top: 26px; padding: 12px 24px; background: var(--red); color: #fff; font-weight: 800; text-decoration: none; border-radius: 10px; transition: box-shadow .2s; }
+.game a:is(:hover,:focus-visible) { box-shadow: 0 0 26px var(--glow); }
 .game h3 { font-size: clamp(64px, 10vw, 148px); line-height: 1; color: #0b0b0d; -webkit-text-stroke: 1px rgba(255,74,92,.8); text-shadow: 0 0 12px var(--glow), 0 0 34px rgba(227,25,47,.3); }
 .game p { margin: 14px auto 0; font-size: 19px; }
 #games { background: radial-gradient(ellipse 60% 80% at 50% 60%, rgba(227,25,47,.13), transparent 70%); }
