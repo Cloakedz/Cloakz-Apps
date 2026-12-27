@@ -12,9 +12,16 @@
 <link rel="preload" href="fonts/pirata-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cloakz-k.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="playtest.css?v=dw3">
-<link rel="stylesheet" href="style.css?v=dw3">
+<link rel="stylesheet" href="style.css?v=crimson1">
+<script src="galaxy/parallax.js" defer></script>
 </head>
 <body>
+<div class="galaxy" aria-hidden="true">
+  <img class="sky" src="galaxy/4Sky.png" alt="" data-depth=".25">
+  <img class="far" src="galaxy/3Back.png" alt="" data-depth=".42">
+  <img class="mid" src="galaxy/2Mid.png" alt="" data-depth=".67">
+  <img class="near" src="galaxy/1Front.png" alt="" data-depth="1">
+</div>
 <header id="top">
   <picture class="eye"><source srcset="img/eye-still.webp" media="(prefers-reduced-motion: reduce)"><img src="img/eye.webp" alt="" width="480" height="480"></picture>
   <h1 data-name="Cloakz">Cloakz</h1>
@@ -53,6 +60,7 @@
       </section>
     </div>
   </div>
+  <a class="art-credit" href="galaxy/credits.txt" aria-label="Background art credits" title="Space by Raphael Hatencia · CC BY 4.0">✦</a>
 </main>
 <script src="lamp.js"></script>
 <script src="tabs.js"></script>

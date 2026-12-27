@@ -1,0 +1,11 @@
+Space from Parallax Background 1.1
+
+Artwork by Raphael Hatencia (@RaphaelHatencia), RagnaPixel Studio.
+https://ragnapixel.itch.io/
+
+Licensed under Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+Cloakz displays the four layers at pixel scale with a blood-red sky,
+warm stars and parallax motion. CSS adjusts the colors and brightness.
+The source PNGs are unchanged.
