@@ -2,6 +2,8 @@
 @font-face { font-family: Nunito; font-weight: 300; font-display: swap; src: url("fonts/nunito-300.woff2") format("woff2"); }
 @font-face { font-family: Nunito; font-weight: 800; font-display: swap; src: url("fonts/nunito-800.woff2") format("woff2"); }
 @font-face { font-family: "Pirata One"; font-display: swap; src: url("fonts/pirata-one.woff2") format("woff2"); }
+/* Open diagonals for K and k. All other letters use the original display face. */
+@font-face { font-family: "Cloakz Display"; font-display: swap; src: url("fonts/cloakz-k.woff2") format("woff2"); unicode-range: U+004B, U+006B; }
 :root { color-scheme: dark; --bg: #050506; --text: #eef0f4; --dim: #a5a9b6; --red: #e3192f; --red2: #ff4a5c; --glow: rgba(227,25,47,.55); --pad: max(20px, 8vw); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 300 17px/1.6 Nunito, "Segoe UI", system-ui, sans-serif; overflow-x: hidden; }
@@ -21,7 +23,7 @@ header::before { content: ""; position: absolute; inset: 0; background: radial-g
 /* the eye melts into the black on every side, and the name sits over its lower edge */
 .eye { position: relative; width: clamp(260px, min(84vw, 56svh), 600px); margin-bottom: clamp(-150px, -13svh, -64px); }
 .eye img { display: block; width: 100%; height: auto; opacity: .85; -webkit-mask-image: radial-gradient(closest-side, #000 20%, rgba(0,0,0,.72) 45%, rgba(0,0,0,.3) 68%, rgba(0,0,0,.08) 85%, transparent); mask-image: radial-gradient(closest-side, #000 20%, rgba(0,0,0,.72) 45%, rgba(0,0,0,.3) 68%, rgba(0,0,0,.08) 85%, transparent); }
-h1 { position: relative; padding: 0 .12em; font: 400 clamp(96px, min(27vw, 36svh), 420px)/1 "Pirata One", serif; letter-spacing: .02em; color: #0b0b0d; -webkit-text-stroke: 1.5px rgba(255,74,92,.55); }
+h1 { position: relative; padding: 0 .12em; font: 400 clamp(96px, min(27vw, 36svh), 420px)/1 "Cloakz Display", "Pirata One", serif; letter-spacing: .02em; color: #0b0b0d; -webkit-text-stroke: 1.5px rgba(255,74,92,.55); }
 h1::after { content: attr(data-name); position: absolute; inset: 0; padding: inherit; color: var(--red); -webkit-text-stroke: 1.5px var(--red2); -webkit-mask-image: radial-gradient(circle clamp(130px, 21vw, 340px) at var(--hx, 24%) var(--hy, 50%), #000 20%, transparent); mask-image: radial-gradient(circle clamp(130px, 21vw, 340px) at var(--hx, 24%) var(--hy, 50%), #000 20%, transparent); }
 .social { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 26px; }
 .social a { display: grid; place-items: center; width: 54px; height: 54px; border: 1px solid rgba(255,74,92,.45); border-radius: 14px; background: #0b0b0d; color: #ff2f45; box-shadow: 0 0 16px rgba(227,25,47,.28); transition: color .2s, border-color .2s, box-shadow .2s; }
@@ -32,7 +34,7 @@ h1::after { content: attr(data-name); position: absolute; inset: 0; padding: inh
 /* Games and Apps are two tabs; the chosen one slides in from the side (tabs.js) */
 main { border-top: 1px solid rgba(255,255,255,.07); }
 .tabs { position: relative; display: flex; justify-content: center; gap: 8px; padding: 40px 20px 0; }
-.tabs button { padding: 10px 26px; border: 0; background: none; color: var(--dim); font: 400 clamp(30px, 3.4vw, 44px)/1 "Pirata One", serif; letter-spacing: .02em; transition: color .25s, text-shadow .25s; }
+.tabs button { padding: 10px 26px; border: 0; background: none; color: var(--dim); font: 400 clamp(30px, 3.4vw, 44px)/1 "Cloakz Display", "Pirata One", serif; letter-spacing: .02em; transition: color .25s, text-shadow .25s; }
 .tabs button:hover { color: var(--text); }
 .tabs button[aria-selected="true"] { color: var(--red2); text-shadow: 0 0 14px var(--glow); }
 .tab-line { position: absolute; bottom: -2px; left: 0; height: 2px; width: 0; background: var(--red2); box-shadow: 0 0 10px var(--glow); transition: transform .45s cubic-bezier(.65,0,.35,1), width .45s cubic-bezier(.65,0,.35,1); }
@@ -43,11 +45,12 @@ main { border-top: 1px solid rgba(255,255,255,.07); }
 @media (prefers-reduced-motion: reduce) { .tab-line, .panes, .track, .track > section { transition: none; } }
 section { position: relative; padding: 64px var(--pad) 84px; }
 h2 { margin-bottom: 36px; font-size: 20px; font-weight: 800; line-height: 1.2; }
-h3 { font: 400 clamp(38px, 4vw, 54px)/1.05 "Pirata One", serif; letter-spacing: .02em; }
+h3 { font: 400 clamp(38px, 4vw, 54px)/1.05 "Cloakz Display", "Pirata One", serif; letter-spacing: .02em; }
 section p { color: var(--dim); max-width: 52ch; }
 .game { text-align: center; }
 .game .dw-hood { width: clamp(130px, 21svh, 198px); }
-.game .dw-paper { margin-top: 22px; }
+.game a { display: inline-flex; gap: 12px; align-items: center; margin-top: 26px; padding: 12px 24px; background: var(--red); color: #fff; font-weight: 800; text-decoration: none; border-radius: 10px; transition: box-shadow .2s; }
+.game a:is(:hover,:focus-visible) { box-shadow: 0 0 26px var(--glow); }
 .game h3 { width: min(100%, clamp(340px, 54svh, 510px)); margin: 6px auto 0; }
 .game p { margin: 14px auto 0; font-size: 19px; color: #fff; text-wrap: balance; }
 #games { background: radial-gradient(ellipse 60% 80% at 50% 60%, rgba(227,25,47,.13), transparent 70%); }

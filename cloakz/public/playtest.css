@@ -12,24 +12,6 @@
   }
   @keyframes moon-glint { 0% { background-position: 0 100%; } 32%,100% { background-position: 0 0; } }
 }
-.dw-paper {
-  position: relative; isolation: isolate; display: inline-flex; align-items: center; justify-content: center;
-  width: min(300px, 100%); min-height: 62px; gap: 10px; padding: 10px 18px;
-  color: #fff; text-decoration: none; font: 700 19px/1.25 Georgia, serif;
-  -webkit-text-stroke: 2.6px #43210d; paint-order: stroke fill;
-  text-shadow: 0 2px 2px #361a0b, 0 0 3px #321607;
-}
-.dw-paper::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  border: solid transparent; border-width: 7px 12px;
-  border-image: url("img/tray.png") 10 18 fill / 7px 12px / 0 repeat;
-  image-rendering: pixelated; filter: brightness(.83) saturate(.83) drop-shadow(0 4px 5px #080111a8);
-  transition: filter .16s;
-}
-.dw-paper:is(:hover,:focus-visible)::before { filter: brightness(.97) saturate(.92) drop-shadow(0 3px 9px #b767264d); }
-.dw-paper:active { transform: translateY(1px); }
-.dw-paper svg { width: 21px; flex: none; filter: drop-shadow(0 1px 1px #381806) drop-shadow(0 0 1px #391602); }
 @media (max-width: 540px) {
   .dw-hood { width: clamp(142px, 22svh, 202px); }
-  .dw-paper { min-height: 56px; font-size: clamp(15px, 5vw, 18px); gap: 7px; padding-inline: 15px; }
 }
