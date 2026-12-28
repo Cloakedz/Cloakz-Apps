@@ -4,16 +4,20 @@
   {
    "id": "sothis",
    "name": "Dusk",
-   "blurb": "Your gaming command deck. Every game, ROM and modlist in one library, with music, ranked stats and your Discord call up top.",
-   "version": "2.5.1",
-   "date": "2026-12-10",
+   "blurb": "Your gaming command deck. Every game and modlist in one place, with music, ranked stats and your Discord call up top.",
+   "version": "3.0.0",
+   "date": "2026-12-27",
    "file": "Dusk-Setup.exe",
    "icon": "img/dusk.png",
    "anim": "plain",
    "notes": [
-    "Opens with Windows when your PC starts",
-    "Zelda (through Longshot) shows under Last played, even when you start it outside Dusk"
-   ]
+    "A brand new look: Games, Music and your ranked stats on clean new pages",
+    "New music player: songs start right away, with playlists, queue and search",
+    "Mix the volume of every app on your PC from Dusk",
+    "GTA 6, Black Ops II and Roblox tiles, and what you're playing in your Discord status"
+   ],
+   "size": 96379989,
+   "sha256": "4fe8b3d357111dbc442cfbc339f4f17584ea9d50bb91684a566479c2524a0645"
   },
   {
    "id": "blackwall",

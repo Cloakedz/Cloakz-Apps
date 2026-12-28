@@ -25,7 +25,7 @@ All of them install for your Windows user only, so no admin is needed. Windows m
 <table>
 <tr>
 <td width="120" align="center"><img src=".github/redcrow/dusk.png?v=9" width="88" alt="Dusk logo"></td>
-<td><h3>Dusk</h3>Your gaming command deck. Every game, ROM and modlist in one library, with music, ranked stats and your Discord call up top.<br><br><a href="https://redcrows.app/dl/Dusk-Setup.exe"><b>⬇ Download Dusk</b></a> &nbsp;·&nbsp; version 2.2.0</td>
+<td><h3>Dusk</h3>Your gaming command deck. Every game and modlist in one place, with music, ranked stats and your Discord call up top.<br><br><a href="https://redcrows.app/dl/Dusk-Setup.exe"><b>⬇ Download Dusk</b></a> &nbsp;·&nbsp; version 3.0.0</td>
 </tr>
 <tr>
 <td width="120" align="center"><img src=".github/redcrow/blackwall.png?v=9" width="88" alt="Blackwall logo"></td>
