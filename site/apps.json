@@ -5,61 +5,69 @@
    "id": "sothis",
    "name": "Dusk",
    "blurb": "Your gaming command deck. Every game and modlist in one place, with music, ranked stats and your Discord call up top.",
-   "version": "3.0.0",
+   "version": "3.2.0",
    "date": "2026-12-27",
    "file": "Dusk-Setup.exe",
    "icon": "img/dusk.png",
    "anim": "plain",
    "notes": [
-    "Games, Music and your ranked stats rebuilt from the ground up",
+    "Updates itself: new versions install when you close Dusk, or the next time you open it",
     "New music player: songs start right away, with playlists, queue and search",
     "Mix the volume of every app on your PC from Dusk",
     "GTA 6, Black Ops II and Roblox tiles, and what you're playing in your Discord status"
    ],
-   "size": 96379989,
-   "sha256": "4fe8b3d357111dbc442cfbc339f4f17584ea9d50bb91684a566479c2524a0645"
+   "size": 96310924,
+   "sha256": "ed530782072ba485d347c6acc24121a0d8d92e6043dbfc4d49ab4483da4209d7"
   },
   {
    "id": "blackwall",
    "name": "Blackwall",
    "blurb": "A fast web browser. Ads and trackers are blocked before they load, and streaming sites play like they should.",
-   "version": "1.7.0",
-   "date": "2026-12-10",
+   "version": "1.8.0",
+   "date": "2026-12-27",
    "file": "Blackwall-Setup.exe",
    "icon": "img/blackwall.png",
    "anim": "plain",
    "notes": [
-    "Chrome extensions: add any extension from the Chrome Web Store with its \"Add to Chrome\" button",
-    "Extension buttons and pop-ups next to the address bar; Menu → Extensions to see or remove them"
-   ]
+    "Updates itself: new versions install when you close Blackwall, or the next time you open it",
+    "See who's in your Discord call, with a quick pop-up when someone joins (needs Dusk)",
+    "Weather in the browser"
+   ],
+   "size": 116795980,
+   "sha256": "987006e5dfbc8bf036c2f66cbf126d0b6e5ac94705af7421918a5e696fa47925"
   },
   {
    "id": "afterimage",
    "name": "Afterimage",
    "blurb": "Edit your clips and your images in one app. Video, Image and Clips tabs: instant replay through OBS that works with anti-cheat games and in fullscreen, one-click crops for TikTok and YouTube, Photoshop .psd files and a thumbnail maker.",
-   "version": "2.5.1",
-   "date": "2026-12-12",
+   "version": "2.6.0",
+   "date": "2026-12-27",
    "file": "Afterimage-Setup.exe",
    "icon": "img/afterimage.png",
    "anim": "plain",
    "notes": [
-    "Keeps itself up to date: new versions download quietly and install when you quit Afterimage",
-    "New Clips tab (was the Nyx app): installs OBS, picks the best settings for your PC and saves the last minute on your clip key",
-    "Record any screen or one window, with a live preview and a screen pill at the bottom left of your main monitor"
-   ]
+    "Updates itself: new versions install when you close Afterimage, or the next time you open it",
+    "Built-in video player",
+    "New effects for video and images, and easier trimming with a timeline that zooms out to the whole video"
+   ],
+   "size": 105395964,
+   "sha256": "380b16daca4379a2eecb44f061762c82470203d0e9503c2c3176fefd0861fac9"
   },
   {
    "id": "relic",
    "name": "Relic",
    "blurb": "Keeps your Downloads folder sorted by itself, and backs up your game saves and settings so nothing is lost.",
-   "version": "2.1.2",
-   "date": "2026-12-10",
+   "version": "2.3.0",
+   "date": "2026-12-27",
    "file": "Relic-Setup.exe",
    "icon": "img/relic.png",
    "anim": "plain",
    "notes": [
-    "New R icon"
-   ]
+    "Updates itself: new versions install when you close Relic, or the next time you open it",
+    "New Apps and Startup pages: uninstall apps and choose what starts with Windows"
+   ],
+   "size": 81428817,
+   "sha256": "8cb5dfdc5c229de238b9c5b214e22597a6166532547c1701e69e5cb44a22549a"
   },
   {
    "id": "nyx",

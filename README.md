@@ -25,19 +25,19 @@ All of them install for your Windows user only, so no admin is needed. Windows m
 <table>
 <tr>
 <td width="120" align="center"><img src=".github/redcrow/dusk.png?v=9" width="88" alt="Dusk logo"></td>
-<td><h3>Dusk</h3>Your gaming command deck. Every game and modlist in one place, with music, ranked stats and your Discord call up top.<br><br><a href="https://redcrows.app/dl/Dusk-Setup.exe"><b>⬇ Download Dusk</b></a> &nbsp;·&nbsp; version 3.0.0</td>
+<td><h3>Dusk</h3>Your gaming command deck. Every game and modlist in one place, with music, ranked stats and your Discord call up top.<br><br><a href="https://redcrows.app/dl/Dusk-Setup.exe"><b>⬇ Download Dusk</b></a> &nbsp;·&nbsp; version 3.2.0</td>
 </tr>
 <tr>
 <td width="120" align="center"><img src=".github/redcrow/blackwall.png?v=9" width="88" alt="Blackwall logo"></td>
-<td><h3>Blackwall</h3>A fast web browser. Ads and trackers are blocked before they load, and streaming sites play like they should.<br><br><a href="https://redcrows.app/dl/Blackwall-Setup.exe"><b>⬇ Download Blackwall</b></a> &nbsp;·&nbsp; version 1.6.3</td>
+<td><h3>Blackwall</h3>A fast web browser. Ads and trackers are blocked before they load, and streaming sites play like they should.<br><br><a href="https://redcrows.app/dl/Blackwall-Setup.exe"><b>⬇ Download Blackwall</b></a> &nbsp;·&nbsp; version 1.8.0</td>
 </tr>
 <tr>
 <td width="120" align="center"><img src=".github/redcrow/afterimage.png?v=9" width="88" alt="Afterimage logo"></td>
-<td><h3>Afterimage</h3>Edit your clips and your images in one app. Video, Image and Clips tabs: instant replay through OBS that works with anti-cheat games and in fullscreen (with a live preview and a screen pill to pick what gets recorded), one-click crops for TikTok and YouTube, Photoshop .psd files and a thumbnail maker.<br><br><a href="https://redcrows.app/dl/Afterimage-Setup.exe"><b>⬇ Download Afterimage</b></a> &nbsp;·&nbsp; version 2.5.1</td>
+<td><h3>Afterimage</h3>Edit your clips and your images in one app. Video, Image and Clips tabs: instant replay through OBS that works with anti-cheat games and in fullscreen (with a live preview and a screen pill to pick what gets recorded), one-click crops for TikTok and YouTube, Photoshop .psd files and a thumbnail maker.<br><br><a href="https://redcrows.app/dl/Afterimage-Setup.exe"><b>⬇ Download Afterimage</b></a> &nbsp;·&nbsp; version 2.6.0</td>
 </tr>
 <tr>
 <td width="120" align="center"><img src=".github/redcrow/relic.png?v=9" width="88" alt="Relic logo"></td>
-<td><h3>Relic</h3>Keeps your Downloads folder sorted by itself, and backs up your game saves and settings so nothing is lost.<br><br><a href="https://redcrows.app/dl/Relic-Setup.exe"><b>⬇ Download Relic</b></a> &nbsp;·&nbsp; version 2.0.0</td>
+<td><h3>Relic</h3>Keeps your Downloads folder sorted by itself, and backs up your game saves and settings so nothing is lost.<br><br><a href="https://redcrows.app/dl/Relic-Setup.exe"><b>⬇ Download Relic</b></a> &nbsp;·&nbsp; version 2.3.0</td>
 </tr>
 </table>
 
@@ -47,7 +47,7 @@ Settings, sign-ins, notes, play stats and game saves stay in your own `%APPDATA%
 
 ## Updates
 
-Dusk checks for updates a few times a day and keeps your other Redcrow apps up to date too. Your settings and sign-ins are never touched.
+Every app checks for a new version by itself, downloads it quietly and installs it when you close the app (or the next time you open it). Your settings and sign-ins are never touched.
 
 ## Credits
 
