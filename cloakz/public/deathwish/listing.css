@@ -1,0 +1,6 @@
+.game.wish { padding-bottom: 56px; border-bottom: 1px solid #ffe2e326; margin-bottom: 56px; }
+.wish-fan { position:relative; width:clamp(122px,17svh,165px); aspect-ratio:2/3; margin:0 auto 40px; }
+.wish-fan img { position:absolute; inset:0; width:100%; height:100%; border-radius:6%; box-shadow:0 5px 20px #090409; transform:rotate(3deg); }
+.wish-fan img:first-child { transform:translate(-52%,7%) rotate(-20deg); }
+.wish-fan img:nth-child(2) { transform:translate(52%,7%) rotate(20deg); }
+.game.wish h3 { width: auto; font-size: clamp(54px, 9vw, 92px); color: #fff3db; text-shadow: 0 3px #772019; }

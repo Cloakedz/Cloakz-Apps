@@ -1,0 +1,37 @@
+:root{--ink:#fff2df;--dim:#c9bedf;--line:#e7c4ff36;--red:#d59dff;--gold:#ffd597}
+body{background:#090714}
+.galaxy{background:#231444}
+.galaxy img,.galaxy img:first-child{filter:none;opacity:.84}
+.galaxy:after{background:linear-gradient(180deg,#090519a8,transparent 35%,#09071429 48%,#090714 94%),linear-gradient(90deg,#0e0527e8,#160a37a1 46%,#190c3b31)}
+.eyebrow{color:#dbaaff}
+.brand img{filter:hue-rotate(-81deg)}
+h1{width:90%;max-width:497px;margin:12px 0 15px -2%}
+.lead{max-width:24em}
+.cta{background:linear-gradient(#994be1,#6829b2);box-shadow:inset 0 1px 0 #dea1ff,0 5px 36px #9a43f84f}
+.cta:hover{box-shadow:inset 0 1px 0 #f5ceff,0 0 34px #be61fd94}
+.meta{color:#cabedb}.meta b{color:var(--red)}
+.art{padding:5% 0 0}
+.art .dw-hood{width:79%;margin:auto;transition:filter .25s}
+.dw-hood:hover{filter:drop-shadow(0 0 28px #bb55ffa8)}
+.seal{color:#dea4ff;opacity:.41;top:49%}
+.explore{margin-top:18px;color:var(--gold)}
+.round{background:#170f29c4;border-color:#cc96fc70}
+.round:hover{background-color:#572886}
+.shot{box-shadow:0 0 0 1px #c594f569}
+.guide p{color:#d5cae6}
+dialog{background:radial-gradient(ellipse at top,#36204e,#100a1f 70%);border-color:#b875ec80}
+dialog.cards strong{display:block;color:var(--gold);margin:0 auto 10px}
+.sprite{width:min(75vw,40vh,340px);aspect-ratio:148/104;margin:auto;background-size:4000% 800%;background-position:0 14.285714%;image-rendering:pixelated}
+@media(prefers-reduced-motion:no-preference){
+ .sprite{animation:idle 2s steps(24) infinite}
+ @keyframes idle{to{background-position:61.53846154% 14.285714%}}
+}
+footer{flex-wrap:wrap}
+@media(max-width:800px){
+ .hero{padding-top:10px}.art{width:min(70%,340px);padding:0}.art .dw-hood{width:80%}
+ .galaxy:after{background:linear-gradient(#0e082478,#0b042530 19%,#10072588 48%,#090714 90%)}
+ h1{width:min(95%,406px);margin:5px auto 7px}
+ .lead{margin-inline:auto}.explore{display:none}
+ footer{justify-content:center;gap:12px}footer a:first-child{margin-right:0}
+}
+@media(max-width:425px){.specs{gap:10px}.specs li{font-size:12px}}

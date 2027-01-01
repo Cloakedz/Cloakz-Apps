@@ -1,0 +1,10 @@
+.fan{position:relative;aspect-ratio:1.16;background:radial-gradient(ellipse closest-side,#e91c2f77,transparent);isolation:isolate}
+.face{display:block;aspect-ratio:2/3;background-size:100% 100%;border-radius:5%;box-shadow:0 17px 32px #060307cb,0 0 0 1px #d5a257a3}
+.fan .face{position:absolute;width:43%;top:12%;left:28.5%;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--tilt,0deg));transition:transform .35s ease,filter .35s}
+.lily{background-image:url(assets/lily.webp);--dx:-51%;--dy:7%;--tilt:-19deg}
+.chain{background-image:url(assets/chain.webp);--dx:51%;--dy:7%;--tilt:19deg}
+.rites{background-image:url(assets/last-rites.webp)}
+.fan .rites{width:47%;left:26.5%;top:6%;rotate:3deg}
+.fan .face:is(:hover,:focus-visible){transform:translate(var(--dx,0),calc(var(--dy,0%) - 6%)) rotate(var(--tilt,0deg));filter:brightness(1.18)}
+dialog .face{width:min(53vw,26vh,260px);margin:auto}
+@media(max-width:800px){.fan{aspect-ratio:1.2}}

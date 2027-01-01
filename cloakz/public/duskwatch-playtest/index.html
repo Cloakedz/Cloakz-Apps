@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100a23">
+<meta name="description" content="Defend Moonfall with six heroes in DuskWatch, a pixel art tower defense game for Windows. Play solo or with friends.">
+<title>DuskWatch — Windows playtest · Cloakz</title>
+<link rel="icon" href="../img/duskwatch.png">
+<link rel="license" href="../galaxy/credits.txt">
+<link rel="preload" href="../fonts/pirata-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../img/duskwatch.png" as="image">
+<link rel="stylesheet" href="../game-page.css">
+<link rel="stylesheet" href="../playtest.css">
+<link rel="stylesheet" href="duskwatch.css">
+<script defer src="../galaxy/parallax.js"></script>
+<script defer src="../game-viewer.js"></script>
+<script defer src="duskwatch.js"></script>
+</head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 3.5 10.5 2v9.1H1zm11.2-1.8L23 0v11.1H12.2zM1 12.8h9.5V22L1 20.5zm11.2 0H23V24l-10.8-1.7z"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="spark" viewBox="0 0 28 28"><path stroke="none" fill="currentColor" d="M14 0C12 12 12 12 0 14c12 2 12 2 14 14 2-12 2-12 14-14C16 12 16 12 14 0"/></symbol>
+ <symbol id="group" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-8 14-8 14 0M16 5a3.5 3.5 0 0 1 0 6.7M18 15q4 1 4 5"/></symbol>
+ <symbol id="tower" viewBox="0 0 24 24"><path d="M5 21h14M7 21l1-10-3-3V3h3v3h2.5V3h3v3H16V3h3v5l-3 3 1 10M8 11h8m-5 10v-4a1 1 0 0 1 2 0v4"/></symbol>
+ <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 4 5v5q0 8 8 12 8-4 8-12V5zM12 3v18M4 10h16"/></symbol>
+</svg>
+<div class="galaxy" aria-hidden="true">
+ <img src="../galaxy/4Sky.png" alt="" data-depth=".25">
+ <img src="../galaxy/3Back.png" alt="" data-depth=".42">
+ <img src="../galaxy/2Mid.png" alt="" data-depth=".67">
+ <img src="../galaxy/1Front.png" alt="" data-depth="1">
+</div>
+<a class="skip" href="#game">Skip to game</a>
+<header class="wrap">
+ <a class="brand" href="/" aria-label="Cloakz home"><img src="../img/eye-still.webp" width="80" height="80" alt="">Cloakz</a>
+ <nav aria-label="DuskWatch">
+  <a href="#top">Overview</a><a href="#gallery">Screenshots</a><a href="#guide">How to play</a>
+ </nav>
+ <a class="back" href="/#games">All games <svg><use href="#arrow"/></svg></a>
+</header>
+<main>
+ <section id="game" class="hero wrap" aria-labelledby="title">
+  <div class="intro">
+   <p class="eyebrow"><span></span> Windows playtest · v0.56</p>
+   <h1 id="title"><img class="dw-title" src="../img/wordmark.png" width="960" height="324" alt="DuskWatch"></h1>
+   <p class="lead">Hold the gates of Moonfall. Choose a hero, build your towers, and stand together against waves of ghosts.</p>
+   <ul class="specs"><li><svg><use href="#group"/></svg>1–8 players</li><li><svg><use href="#shield"/></svg>Online co-op</li><li><svg><use href="#tower"/></svg>Tower defense</li></ul>
+   <div class="actions">
+    <a id="download" class="cta" href="https://github.com/Cloakedz/DuskWatch/releases/download/build-11056/DuskWatch.exe" aria-describedby="status"><svg><use href="#win"/></svg><span>Download for Windows</span><svg class="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></a>
+    <button id="install" class="plain">Install guide <svg><use href="#arrow"/></svg></button>
+   </div>
+   <p class="meta" id="status">Windows x64 <b>·</b> 4.56 MB launcher <b>·</b> 403 MB game</p>
+  </div>
+  <div class="art">
+   <svg class="seal" viewBox="0 0 600 600" aria-hidden="true">
+    <circle cx="300" cy="300" r="260"/><circle cx="300" cy="300" r="251" stroke-dasharray="1 8" stroke-width="5"/><circle cx="300" cy="300" r="243"/>
+    <path d="M300 9 331 230 500 100 370 269 591 300 370 331 500 500 331 370 300 591 269 370 100 500 230 331 9 300 230 269 100 100 269 230Z"/>
+    <path d="M300 26 314 40 300 54 286 40Zm0 520 14 14-14 14-14-14Z" fill="#b5694b"/>
+   </svg>
+   <button type="button" class="dw-hood" data-card="0" aria-label="Meet the six heroes">
+    <img src="../img/duskwatch.png" alt="" width="1254" height="1254"><span class="dw-glint" aria-hidden="true"></span>
+   </button>
+   <button class="explore plain" data-card="0"><svg><use href="#spark"/></svg>Meet the heroes<svg><use href="#spark"/></svg></button>
+  </div>
+ </section>
+ <div class="divider wrap" aria-hidden="true"><span></span><svg><use href="#spark"/></svg><span></span></div>
+ <section id="gallery" class="wrap block" aria-labelledby="screen-title">
+  <div class="section-head">
+   <h2 id="screen-title">Screenshots</h2>
+   <div class="controls"><span id="range" aria-live="polite"></span><button class="round prev" aria-label="Previous screenshots"><svg><use href="#arrow"/></svg></button><button class="round next" aria-label="Next screenshots"><svg><use href="#arrow"/></svg></button></div>
+  </div>
+  <div class="shots"></div>
+  <div class="media-row"><p>Screenshots from the v0.56 Windows playtest.</p><a class="plain movie" href="https://github.com/Cloakedz/DuskWatch/releases/tag/build-11056">Release notes <svg><use href="#arrow"/></svg></a></div>
+ </section>
+ <section id="guide" class="wrap block guide" aria-labelledby="guide-title">
+  <div><h2 id="guide-title">How to play</h2><p>Place towers along the road. Keep the ghosts from reaching the gate.</p></div>
+  <div class="faq">
+   <details open><summary>How do I install DuskWatch?</summary><p id="availability">Download the Windows x64 launcher and open <strong>DuskWatch.exe</strong>. Choose <strong>Install DuskWatch</strong>. Use the same launcher to play and get updates.</p></details>
+   <details><summary>How many people can play?</summary><p>Play Moonfall solo or with 2–4 players. Longwatch supports 2–8 players. The Long Night is a three-map run for 2–4 players.</p></details>
+   <details><summary>How do I invite friends?</summary><p>Make sure everyone has the same version. Open Play, choose Online · Co-op, then Host room. Choose your map and invite your friends. If versions differ, close the game and reopen the launcher to update.</p></details>
+   <details><summary>How does The Long Night work?</summary><p>Defend the Drowned Cathedral. After wave 12, vote for Frostveil Pass or the Hollow Throne. After wave 25, head to the remaining map. Your team carries its lives and relics through all 40 waves.</p></details>
+   <details><summary>Where can I see the tower upgrades?</summary><p>Open Gallery and enter the Unit Library. Select a tower and choose View intro to see all three upgrade paths.</p></details>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><a href="/">Cloakz</a><a href="https://github.com/Cloakedz/DuskWatch/issues/new">Report a bug</a><a href="../galaxy/credits.txt">Artwork credits</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="modal-title">
+ <button class="round close" aria-label="Close"><svg><use href="#close"/></svg></button>
+ <div id="content"></div>
+ <div class="controls modal-controls"><button class="round prev" aria-label="Previous"><svg><use href="#arrow"/></svg></button><span id="count"></span><button class="round next" aria-label="Next"><svg><use href="#arrow"/></svg></button></div>
+</dialog>
+</body></html>

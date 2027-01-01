@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090508">
+<meta name="description" content="Death Wish from Cloakz. A multiplayer card game for 2–8 players. Invite friends to a private table and outlast the Reaper.">
+<title>Death Wish — Multiplayer playtest · Cloakz</title>
+<link rel="icon" href="favicon.ico?v=rose">
+<link rel="license" href="../galaxy/credits.txt">
+<link rel="preload" href="../fonts/pirata-one.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/last-rites.webp" as="image">
+<link rel="stylesheet" href="../game-page.css">
+<link rel="stylesheet" href="deathwish.css?v=rites">
+<script defer src="../galaxy/parallax.js"></script>
+
+<script defer src="game-viewer.js"></script>
+<script defer src="deathwish.js?v=rites"></script>
+</head>
+<body id="top">
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+ <symbol id="win" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 3.5 10.5 2v9.1H1zm11.2-1.8L23 0v11.1H12.2zM1 12.8h9.5V22L1 20.5zm11.2 0H23V24l-10.8-1.7z"/></symbol>
+ <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+ <symbol id="spark" viewBox="0 0 28 28"><path stroke="none" fill="currentColor" d="M14 0C12 12 12 12 0 14c12 2 12 2 14 14 2-12 2-12 14-14C16 12 16 12 14 0"/></symbol>
+ <symbol id="group" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-8 14-8 14 0M16 5a3.5 3.5 0 0 1 0 6.7M18 15q4 1 4 5"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+ <symbol id="cards" viewBox="0 0 24 24"><rect x="3" y="4" width="12" height="16" rx="2" transform="rotate(-12 9 12)"/><path d="m16.5 5 4 1q2 .5 1.5 2.5L19 20q-.4 1.5-2 1l-3-.6M7 12l2-3 2 3-2 3z"/></symbol>
+</svg>
+<div class="galaxy" aria-hidden="true">
+ <img src="../galaxy/4Sky.png" alt="" data-depth=".25">
+ <img src="../galaxy/3Back.png" alt="" data-depth=".42">
+ <img src="../galaxy/2Mid.png" alt="" data-depth=".67">
+ <img src="../galaxy/1Front.png" alt="" data-depth="1">
+</div>
+<a class="skip" href="#game">Skip to game</a>
+<header class="wrap">
+ <a class="brand" href="/" aria-label="Cloakz home"><img src="../img/eye-still.webp" width="80" height="80" alt="">Cloakz</a>
+ <nav aria-label="Death Wish">
+  <a href="#top">Overview</a><a href="#gallery">Screenshots</a><a href="#guide">How to play</a>
+ </nav>
+ <a class="back" href="/#games">All games <svg><use href="#arrow"/></svg></a>
+</header>
+<main>
+ <section id="game" class="hero wrap" aria-labelledby="title">
+  <div class="intro">
+   <p class="eyebrow"><span></span> Multiplayer playtest</p>
+   <h1 id="title">Death Wish</h1>
+   <p class="lead">Peek at the deck, steal a card, or send the Reaper to a friend. The last player alive wins.</p>
+   <ul class="specs"><li><svg><use href="#group"/></svg>2–8 players</li><li><svg><use href="#lock"/></svg>Private tables</li><li><svg><use href="#cards"/></svg>Card game</li></ul>
+   <div class="actions">
+    <a id="download" class="cta" href="#guide" aria-describedby="status"><svg><use href="#win"/></svg><span>Playtest details</span><svg class="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></a>
+    <button id="install" class="plain">Get updates <svg><use href="#arrow"/></svg></button>
+   </div>
+   <p class="meta" id="status">Windows x64 <b>·</b> Private playtest <b>·</b> Download pending</p>
+  </div>
+  <div class="art">
+   <svg class="seal" viewBox="0 0 600 600" aria-hidden="true">
+    <circle cx="300" cy="300" r="260"/><circle cx="300" cy="300" r="251" stroke-dasharray="1 8" stroke-width="5"/><circle cx="300" cy="300" r="243"/>
+    <path d="M300 9 331 230 500 100 370 269 591 300 370 331 500 500 331 370 300 591 269 370 100 500 230 331 9 300 230 269 100 100 269 230Z"/>
+    <path d="M300 26 314 40 300 54 286 40Zm0 520 14 14-14 14-14-14Z" fill="#b5694b"/>
+   </svg>
+   <div class="fan" aria-label="Inspect a card">
+    <button class="face lily" data-card="1" aria-label="Inspect the fleur-de-lis card back"></button>
+    <button class="face chain" data-card="2" aria-label="Inspect Chain"></button>
+    <button class="face rites" data-card="0" aria-label="Inspect Last Rites"></button>
+   </div>
+   <button class="explore plain" data-card="0"><svg><use href="#spark"/></svg>Explore Storybook cards<svg><use href="#spark"/></svg></button>
+  </div>
+ </section>
+ <div class="divider wrap" aria-hidden="true"><span></span><svg><use href="#spark"/></svg><span></span></div>
+ <section id="gallery" class="wrap block" aria-labelledby="screen-title">
+  <div class="section-head">
+   <h2 id="screen-title">Screenshots</h2>
+   <div class="controls"><span id="range" aria-live="polite"></span><button class="round prev" aria-label="Previous screenshots"><svg><use href="#arrow"/></svg></button><button class="round next" aria-label="Next screenshots"><svg><use href="#arrow"/></svg></button></div>
+  </div>
+  <div class="shots"></div>
+  <div class="media-row"><p>Storybook edition · Offline gameplay. The current multiplayer build uses earlier artwork.</p>
+   <button class="plain movie" id="movie"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path fill="currentColor" d="m10 8 6 4-6 4z"/></svg>Watch preview</button></div>
+ </section>
+ <section id="guide" class="wrap block guide" aria-labelledby="guide-title">
+  <div><h2 id="guide-title">How to play</h2><p>Four Reapers hide in the deck. Every draw is a gamble.</p></div>
+  <div class="faq">
+   <details open><summary>How do I join the playtest?</summary><p id="availability">The Windows playtest is private. There is no public download yet. Watch the Death Wish repository on GitHub for Windows release announcements.</p></details>
+   <details><summary>How do I invite friends?</summary><p>Sign in with a verified email address. Add a friend by username in Friends. Once they accept, create a private table for 2–8 players and invite them from Friends. Pick different characters and choose Ready. The host starts the match.</p></details>
+   <details><summary>What happens on my turn?</summary><p>Play an action from your hand or draw to end your turn. Use Oracle to peek at the next three cards, or Reverse to send play the other way. A Reaper knocks you out unless you have Revive. The last survivor wins.</p></details>
+   <details><summary>Can I play solo?</summary><p>Yes. Choose Play solo to practice against bots without signing in. Solo progress stays on your computer. Sign in on another PC to recover your online characters, coins, purchases, and friends.</p></details>
+   <details><summary>What if I lose my connection?</summary><p>A bot takes your seat after 15 seconds. Sign in, open Private table, and choose Enter match to take it back. If everyone disconnects for 90 seconds, the table closes.</p></details>
+  </div>
+ </section>
+</main>
+<footer class="wrap"><a href="/">Cloakz</a><a href="../galaxy/credits.txt">Artwork credits</a><a href="https://github.com/Cloakedz/DeathWish">GitHub</a><a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="modal-title">
+ <button class="round close" aria-label="Close"><svg><use href="#close"/></svg></button>
+ <div id="content"></div>
+ <div class="controls modal-controls"><button class="round prev" aria-label="Previous"><svg><use href="#arrow"/></svg></button><span id="count"></span><button class="round next" aria-label="Next"><svg><use href="#arrow"/></svg></button></div>
+</dialog>
+</body></html>
