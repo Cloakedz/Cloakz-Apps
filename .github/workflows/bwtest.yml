@@ -51,7 +51,7 @@ jobs:
           Old; $p1 = Start-Process .\new.exe -ArgumentList "/S /UPDATE" -PassThru; Start-Sleep 2; $p2 = Start-Process .\new.exe -ArgumentList "/S /UPDATE /OPEN" -PassThru; $null = $p1.Handle, $p2.Handle; $null = $p1.WaitForExit(200000), $p2.WaitForExit(200000); Start-Sleep 8
           T "reopened during an update (codes $($p1.ExitCode),$($p2.ExitCode))" ((Ver) -eq "1.9.3" -and (Up) -gt 0)
           Kill; "start menu shortcut: $(Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Blackwall.lnk")"
-          Start-Process "$I\Blackwall.exe" -ArgumentList "--remote-debugging-port=9333"; node bwtest\cdp.js; if ($LASTEXITCODE) { $script:bad++ }
+          Start-Process "$I\Blackwall.exe" -ArgumentList "--remote-debugging-port=9333","--remote-allow-origins=*"; node bwtest\cdp.js; if ($LASTEXITCODE) { $script:bad++ }
           Kill; $c = Run "$I\Uninstall Blackwall.exe" "/S"; Start-Sleep 8; "uninstalled: $(-not (Test-Path $I)) $(-not (Test-Path $K))"
           "problems: $script:bad"; exit $script:bad
       - if: always()

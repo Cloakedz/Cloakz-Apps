@@ -79,7 +79,7 @@ Function .onInit
   ${IfNot} ${Errors}
     StrCpy $Hidden 1
   ${EndIf}
-  System::Call 'kernel32::CreateMutex(p 0, i 0, t "RedcrowSetup-Blackwall") p .r1 ?e'
+  System::Call 'kernel32::CreateMutex(p 0, i 1, t "RedcrowSetup-Blackwall") p .r1 ?e'
   Pop $R0
   ${If} $R0 == 183
     ${If} $Update == 0
