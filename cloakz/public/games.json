@@ -1,0 +1,18 @@
+[
+  {
+    "id": "Cloakedz/DuskWatch",
+    "name": "DuskWatch",
+    "logo": "img/wordmark.png",
+    "art": "img/duskwatch.png",
+    "blurb": "A tower defense game for Windows by Cloakz. Defend Moonfall, upgrade your mages, and stop the ghosts before they reach the gate.",
+    "page": "/duskwatch-playtest/",
+    "url": "https://github.com/Cloakedz/DuskWatch/releases/latest/download/DuskWatch.exe"
+  },
+  {
+    "id": "Cloakedz/DeathWish",
+    "name": "Death Wish",
+    "art": "deathwish/assets/knights.webp",
+    "blurb": "A multiplayer card game for Windows by Cloakz. Two to eight players sit down at a private table. Four Reapers hide in the deck. Only one player leaves alive.",
+    "page": "/deathwish/"
+  }
+]

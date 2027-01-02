@@ -11,11 +11,9 @@
 <link rel="apple-touch-icon" href="/red-mage.png" sizes="180x180">
 <link rel="preload" href="fonts/pirata-one.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/cloakz-k.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="playtest.css?v=dw3">
-<link rel="stylesheet" href="style.css?v=crimson2">
+<link rel="stylesheet" href="style.css?v=launcher1">
 <link rel="license" href="galaxy/credits.txt" type="text/plain" title="Background artwork by Raphael Hatencia, CC BY 4.0">
 <script src="galaxy/parallax.js" defer></script>
-<link rel="stylesheet" href="deathwish/listing.css?v=rose">
 </head>
 <body>
 <div class="galaxy" aria-hidden="true">
@@ -44,18 +42,13 @@
   <div class="panes">
     <div class="track">
       <section id="games" role="tabpanel" aria-labelledby="tab-games">
-        <div class="game wish">
-          <div class="wish-fan" aria-hidden="true"><img src="deathwish/assets/lily.webp" alt=""><img src="deathwish/assets/chain.webp" alt=""><img src="deathwish/assets/last-rites.webp" alt=""></div>
-          <h3>Death Wish</h3>
-          <p>Outplay your friends and dodge the Reaper in a card game for 2–8 players.</p>
-          <a href="/deathwish/" aria-label="Death Wish multiplayer playtest">Multiplayer playtest <span aria-hidden="true">↗</span></a>
+        <!-- games.js fills this in from GitHub -->
+        <div class="launcher">
+          <nav class="shelf" aria-label="Choose a game"></nav>
+          <article class="stage"></article>
         </div>
-        <div class="game">
-          <span class="dw-hood"><img src="img/duskwatch.png" alt="" width="1254" height="1254"><span class="dw-glint" aria-hidden="true"></span></span>
-          <h3><img class="dw-title" src="img/wordmark.png" width="960" height="324" alt="DuskWatch"></h3>
-          <p>Defend Moonfall from waves of ghosts in this pixel art tower defense game.</p>
-          <a href="/duskwatch-playtest/" aria-label="Get the DuskWatch Windows playtest">Get the Windows playtest <span aria-hidden="true">↗</span></a>
-        </div>
+        <p class="launcher-note" hidden>GitHub didn’t answer, so this list may be out of date. <a href="https://github.com/Cloakedz?tab=repositories">See the games on GitHub</a></p>
+        <noscript><p class="launcher-note"><a href="https://github.com/Cloakedz?tab=repositories">See the games on GitHub</a></p></noscript>
       </section>
       <section id="apps" role="tabpanel" aria-labelledby="tab-apps" inert>
     <ul class="apps">
@@ -70,5 +63,6 @@
 </main>
 <script src="lamp.js"></script>
 <script src="tabs.js"></script>
+<script src="games.js"></script>
 </body>
 </html>
