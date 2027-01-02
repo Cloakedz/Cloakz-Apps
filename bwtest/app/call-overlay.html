@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://cdn.discordapp.com data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src 'self'">
+<style>
+  /* Blackwall full screen: who's in your Discord call, top-right corner. Click-through; talkers get a red ring. */
+  @font-face { font-family: Nunito; font-weight: 300 900; src: url(assets/fonts/nunito-800.woff2) format("woff2"); }
+  html, body { margin: 0; background: transparent; overflow: hidden; font-family: Nunito, "Segoe UI", sans-serif; user-select: none; }
+  ul { list-style: none; margin: 0; padding: 2px 4px 0 0; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  li { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 999px; background: rgba(8, 8, 12, .62); color: #e9eaf0;
+    font-size: 13px; font-weight: 800; max-width: 240px; opacity: .55; transition: opacity .2s, background .2s; }
+  li.new { animation: in .3s ease-out; }
+  li i[hidden] { display: none; }
+  li.on { opacity: 1; background: rgba(20, 6, 9, .82); }
+  li img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; background: #1c0a0e; flex: none; transition: box-shadow .15s; }
+  li.on img { box-shadow: 0 0 0 2px #ff3448, 0 0 12px rgba(227, 25, 47, .7); }
+  li b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 800; }
+  li i { font-style: normal; font-size: 11px; color: #a7abb9; font-weight: 600; }
+  @keyframes in { from { opacity: 0; transform: translateX(10px); } }
+</style>
+</head>
+<body>
+<ul id="l"></ul>
+<script>
+  // keeps one row per person and only changes what changed: talking lights up in place, and only someone who just
+  // joined slides in (rebuilding the list on every update made everyone slide in again whenever anyone talked)
+  const rows = new Map();
+  function render(c) {
+    const l = document.getElementById("l"), ms = c ? c.members.slice(0, 12) : [], keep = new Set(ms.map(m => m.id));
+    for (const [id, li] of rows) if (!keep.has(id)) { li.remove(); rows.delete(id); }
+    ms.forEach((m, k) => {
+      let li = rows.get(m.id);
+      if (!li) {
+        li = document.createElement("li"); li.className = "new";
+        const b = document.createElement("b"), t = document.createElement("i"), im = document.createElement("img");
+        im.alt = ""; im.onerror = () => im.removeAttribute("src");
+        li.append(b, t, im); rows.set(m.id, li);
+        li.addEventListener("animationend", () => li.classList.remove("new"), { once: true });
+      }
+      const [b, t, im] = li.children;
+      if (b.textContent !== m.name) b.textContent = m.name;
+      const tag = m.deaf ? "deaf" : m.muted ? "muted" : ""; if (t.textContent !== tag) t.textContent = tag; t.hidden = !tag;
+      if ((m.avatar || "") !== (im.getAttribute("src") || "")) { if (m.avatar) im.src = m.avatar; else im.removeAttribute("src"); }
+      li.classList.toggle("on", !!m.speaking);
+      if (l.children[k] !== li) l.insertBefore(li, l.children[k] || null);
+    });
+  }
+</script>
+</body>
+</html>

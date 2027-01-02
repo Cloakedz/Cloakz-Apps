@@ -1,0 +1,14 @@
+{
+  "name": "blackwall",
+  "productName": "Blackwall",
+  "version": "1.9.3",
+  "description": "Blackwall, a web browser",
+  "main": "main.js",
+  "author": "Cloak",
+  "license": "MIT",
+  "dependencies": {
+    "node-hid": "3.1.0",
+    "electron-chrome-extensions": "4.10.0",
+    "electron-chrome-web-store": "0.13.0"
+  }
+}
