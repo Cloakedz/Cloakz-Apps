@@ -22,6 +22,6 @@
   });
   const again = () => show(current);
   addEventListener("resize", again); document.fonts?.ready.then(again);
-  const grown = new ResizeObserver(again); panels.forEach(p => grown.observe(p));   // the games launcher changes height as it fills in
+  const grown = new ResizeObserver(again); panels.forEach(p => grown.observe(p));   // pictures change a tab's height as they load
   show(0);
 })();

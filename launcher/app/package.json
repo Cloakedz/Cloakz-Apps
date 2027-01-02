@@ -1,0 +1,10 @@
+{
+  "name": "cloakz-launcher",
+  "productName": "Cloakz Launcher",
+  "version": "1.0.0",
+  "description": "Installs the Cloakz games and keeps them up to date.",
+  "author": "Cloakz",
+  "private": true,
+  "main": "main.js",
+  "updates": "https://cloakz.dev"
+}

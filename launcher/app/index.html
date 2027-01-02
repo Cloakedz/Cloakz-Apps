@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https:; base-uri 'none'; form-action 'none'">
+<title>Cloakz Launcher</title>
+<link rel="stylesheet" href="ui.css">
+<script src="ui.js" defer></script>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><img src="sky/4Sky.png" alt=""><img src="sky/3Back.png" alt=""><img src="sky/2Mid.png" alt=""><img src="sky/1Front.png" alt=""></div>
+<header>
+  <img src="icon.png" alt="" draggable="false"><h1>Cloakz Launcher</h1>
+  <button id="update" hidden>Update ready. Restart</button>
+</header>
+<nav aria-label="Games">
+  <div id="shelf"></div>
+  <footer><button id="refresh">Check for updates</button><small id="about"></small></footer>
+</nav>
+<main id="stage" aria-live="polite"></main>
+</body>
+</html>

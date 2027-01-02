@@ -1,0 +1,28 @@
+# Puts a new Cloakz Launcher on GitHub, where cloakz.dev/dl/Cloakz-Launcher-Setup.exe points.
+# Push a branch called "launcher-release" holding the installer in upload/, split into .part-aa, .part-ab… pieces
+# (GitHub takes at most 100 MB a file). It has to match the size and sha256 in cloakz/public/apps.json.
+# The branch is deleted afterwards.
+name: Release the Cloakz Launcher
+on:
+  push:
+    branches: [launcher-release]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join the pieces and check them
+        run: |
+          cat upload/Cloakz-Launcher-Setup.exe.part-* > Cloakz-Launcher-Setup.exe
+          jq -r '.apps[] | select(.id == "launcher") | "\(.sha256)  \(.file)"' cloakz/public/apps.json | sha256sum -c -
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(jq -r '.apps[] | select(.id == "launcher") | .version' cloakz/public/apps.json)
+          gh release create "launcher-$V" Cloakz-Launcher-Setup.exe --title "Cloakz Launcher $V" --target main --latest=false \
+            --notes "Installs the Cloakz games and keeps them up to date. Windows 10 and 11. Get it from [cloakz.dev](https://cloakz.dev/)."
+      - name: Delete the launcher-release branch
+        run: git push origin --delete launcher-release

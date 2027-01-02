@@ -1,0 +1,13 @@
+{
+ "apps": [
+  {
+   "id": "launcher",
+   "name": "Cloakz Launcher",
+   "version": "1.0.0",
+   "date": "2027-01-02",
+   "file": "Cloakz-Launcher-Setup.exe",
+   "size": 108144297,
+   "sha256": "488565d850ff3656dd2964b979057ed0aa95403954fd7453cceb13141dfe986e"
+  }
+ ]
+}
