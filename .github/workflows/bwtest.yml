@@ -19,7 +19,7 @@ jobs:
           Expand-Archive e.zip stage; Remove-Item -Recurse stage\resources; Rename-Item stage\electron.exe Blackwall.exe
           New-Item -ItemType Directory stage\resources | Out-Null; Copy-Item -Recurse bwtest\app stage\resources\app; Copy-Item bwtest\*.ico stage
           $m = @("C:\Program Files (x86)\NSIS\makensis.exe") | ? { Test-Path $_ }; if (-not $m) { choco install nsis -y --no-progress | Out-Null; $m = "C:\Program Files (x86)\NSIS\makensis.exe" }
-          (Get-Content bwtest\blackwall.nsi) -replace 'SetCompressor /SOLID lzma','SetCompressor zlib' -replace 'SetCompressorDictSize 64','' | Set-Content t.nsi
+          (Get-Content bwtest\blackwall.nsi) -replace 'SetCompressor /SOLID lzma','SetCompressor zlib' -replace 'SetCompressorDictSize 64','' -replace '\$\{SRC\}/','${SRC}\' | Set-Content t.nsi
           & $m /V2 /DVER=1.9.3 "/DSRC=$pwd\stage" "/DOUT=$pwd\new.exe" t.nsi; dir *.exe
       - name: Test
         shell: pwsh
