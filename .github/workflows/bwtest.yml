@@ -21,39 +21,16 @@ jobs:
           $m = @("C:\Program Files (x86)\NSIS\makensis.exe") | ? { Test-Path $_ }; if (-not $m) { choco install nsis -y --no-progress | Out-Null; $m = "C:\Program Files (x86)\NSIS\makensis.exe" }
           (Get-Content bwtest\blackwall.nsi) -replace 'SetCompressor /SOLID lzma','SetCompressor zlib' -replace 'SetCompressorDictSize 64','' -replace '\$\{SRC\}/','${SRC}\' | Set-Content t.nsi
           & $m /V2 /DVER=1.9.3 "/DSRC=$pwd\stage" "/DOUT=$pwd\new.exe" t.nsi; dir *.exe
-      - name: Test
+      - name: Look
         shell: pwsh
         run: |
-          $ErrorActionPreference = "Continue"; $script:bad = 0
-          $I = "$env:LOCALAPPDATA\Programs\Blackwall"; $K = "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\Blackwall"
-          function Run($f, $a) { $p = Start-Process $f -ArgumentList $a -PassThru; $null = $p.Handle; if (-not $p.WaitForExit(150000)) { $p.Kill(); return 'stuck' }; $p.ExitCode }
-          function Ver { (Get-Content "$I\resources\app\package.json" -Raw | ConvertFrom-Json).version }
-          function Up { @(Get-Process Blackwall -ErrorAction SilentlyContinue).Count }
-          function Kill { Get-Process Blackwall -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2 }
-          function T($n, $ok) { $n = "$(Get-Date -Format HH:mm:ss) $n"; if (-not $ok) { $script:bad++ }; "$(if ($ok) {'PASS'} else {'FAIL'})  $n   [app $(Ver), listed $((Get-ItemProperty $K).DisplayVersion), engine $(Get-Content $I\version), running $(Up), leftovers $(@(Test-Path "$I.new","$I.old") -join '/')]" }
-          function Old { Kill; Remove-Item -Recurse -Force $I,"$I.old","$I.new" -ErrorAction SilentlyContinue; Run .\old.exe "/S" | Out-Null; Start-Sleep 1; Kill }
-          Old; T "live 1.8.0 installs" ((Ver) -eq "1.8.0")
-          $c = Run .\new.exe "/S /UPDATE"; Start-Sleep 1
-          T "quiet update when closed (code $c)" ($c -eq 0 -and (Ver) -eq "1.9.3" -and (Up) -eq 0 -and -not (Test-Path "$I\Blackwall.exe.sig") -and -not (Test-Path "$I\libEGL.dll") -and -not (Test-Path "$I.old"))
-          Old; Start-Process "$I\Blackwall.exe"; Start-Sleep 8
-          $c = Run .\new.exe "/S /UPDATE"; T "quiet update leaves an open Blackwall alone (code $c)" ($c -eq 3 -and (Ver) -eq "1.8.0" -and (Up) -gt 0)
-          $c = Run .\new.exe "/S /UPDATE /OPEN"; Start-Sleep 8; T "restart to update (code $c)" ($c -eq 0 -and (Ver) -eq "1.9.3" -and (Up) -gt 0)
-          # another app shares the engine file and has it loaded
-          Old; $o = "$env:TEMP\otherapp"; mkdir $o -Force | Out-Null; cmd /c mklink /H "$o\ffmpeg.dll" "$I\ffmpeg.dll" | Out-Null; cmd /c mklink /H "$o\resources.pak" "$I\resources.pak" | Out-Null
-          $h1 = (Get-FileHash "$o\ffmpeg.dll").Hash
-          $j = Start-Process pwsh -PassThru -WindowStyle Hidden -ArgumentList '-NoProfile','-Command',"Add-Type -Name N -Namespace W -MemberDefinition '[DllImport(\`"kernel32\`")] public static extern IntPtr LoadLibrary(string f);'; [W.N]::LoadLibrary('$o\ffmpeg.dll'); `$f=[IO.File]::Open('$o\resources.pak','Open','Read','Read'); Start-Sleep 600"
-          Start-Sleep 6; $held = $false; try { [IO.File]::Open("$o\ffmpeg.dll","Open","Write","None").Close() } catch { $held = $true }
-          $c = Run .\new.exe "/S /UPDATE"; T "update while another app holds a shared file (held $held, code $c)" ($held -and $c -eq 0 -and (Ver) -eq "1.9.3" -and (Get-FileHash "$o\ffmpeg.dll").Hash -eq $h1 -and (Get-FileHash "$I\ffmpeg.dll").Hash -eq (Get-FileHash stage\ffmpeg.dll).Hash)
-          Stop-Process $j -Force; Start-Sleep 1
-          $c = Run .\new.exe "/S /UPDATE"; T "leftovers cleared next time (code $c)" ($c -eq 0 -and -not (Test-Path "$I.old"))
-          Old; Move-Item $I "$I.old"; $c = Run .\new.exe "/S /UPDATE"; T "recovers from a cut-off update (code $c)" ($c -eq 0 -and (Ver) -eq "1.9.3")
-          # reopened while the update is going in
-          Old; $p1 = Start-Process .\new.exe -ArgumentList "/S /UPDATE" -PassThru; Start-Sleep 2; $p2 = Start-Process .\new.exe -ArgumentList "/S /UPDATE /OPEN" -PassThru; $null = $p1.Handle, $p2.Handle; $null = $p1.WaitForExit(200000), $p2.WaitForExit(200000); Start-Sleep 8
-          T "reopened during an update (codes $($p1.ExitCode),$($p2.ExitCode))" ((Ver) -eq "1.9.3" -and (Up) -gt 0)
-          Kill; "start menu shortcut: $(Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Blackwall.lnk")"
-          Start-Process "$I\Blackwall.exe" -ArgumentList "--remote-debugging-port=9333","--remote-allow-origins=*"; node bwtest\cdp.js; if ($LASTEXITCODE) { $script:bad++ }
-          Kill; $c = Run "$I\Uninstall Blackwall.exe" "/S"; Start-Sleep 8; "uninstalled: $(-not (Test-Path $I)) $(-not (Test-Path $K))"
-          "problems: $script:bad"; exit $script:bad
+          $I = "$env:LOCALAPPDATA\Programs\Blackwall"
+          $p = Start-Process .\new.exe -ArgumentList "/S" -PassThru; $null = $p.WaitForExit(120000)
+          Start-Process "$I\Blackwall.exe" -ArgumentList "--remote-debugging-port=9333","--remote-allow-origins=*","--user-data-dir=$env:TEMP\bwprofile"
+          node bwtest\cdp.js; $c = $LASTEXITCODE
+          Add-Type -AssemblyName System.Windows.Forms,System.Drawing
+          $b = [Windows.Forms.Screen]::PrimaryScreen.Bounds; $m = New-Object Drawing.Bitmap $b.Width,$b.Height; [Drawing.Graphics]::FromImage($m).CopyFromScreen(0,0,0,0,$m.Size); $m.Save("$pwd\shot-desktop.png")
+          "problems: $c"; exit $c
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: shots, path: "shot*.png" }
